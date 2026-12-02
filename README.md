@@ -3,6 +3,8 @@
 
 A blue cube agent lives in a 3D arena. It must **collect the yellow goal** and **dodge or jump over the red balls** that roll across the arena. It learns this by itself with **PPO** (reinforcement learning).
 
+> **Trained model:** download `A_baseline.onnx` from **[Releases → v1.0](https://github.com/Seiiiffff/CollectAndDodge/releases/tag/v1.0)** and put it in `Assets/RLProject/Models/` (GitHub's normal upload didn't work for this file, so it's in the release). Then in Unity: **RL Project → 4. Use Trained Model**, then **RL Project → 5. Open Test Scene and Play**.
+
 ---
 
 ## 0. What you need to do (short version)
