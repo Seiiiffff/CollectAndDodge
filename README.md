@@ -1,5 +1,5 @@
 # Collect & Dodge: Unity ML-Agents project
-**Reinforcement Learning course project, University of Debrecen. Team: Seif + friend.**
+**Reinforcement Learning course project, University of Debrecen. Team: Seif + Ayham.**
 
 A blue cube agent lives in a 3D arena. It must **collect the yellow goal** and **dodge or jump over the red balls** that roll across the arena. It learns this by itself with **PPO** (reinforcement learning).
 
@@ -11,8 +11,8 @@ A blue cube agent lives in a 3D arena. It must **collect the yellow goal** and *
 
 | Who | What |
 |---|---|
-| **Seif** | Let training run A finish → copy the model into the project → upload to GitHub → add friend as collaborator |
-| **Friend** | Download the project from GitHub → open in Unity → read "How it works" → make his commits |
+| **Seif** | Let training run A finish → copy the model into the project → upload to GitHub → add Ayham as collaborator (done ✅) |
+| **Ayham** | Download the project from GitHub → open in Unity → read "How it works" → make his commits |
 | **Both** | Make 3–5 commits each, train B (and C/D if there is time), take TensorBoard screenshots, read "How it works" + "Teacher questions" |
 
 ---
@@ -61,7 +61,7 @@ If the last line prints a long help text, it works. Red "dependency conflict" wa
 - New `setuptools` removed `pkg_resources`, which ML-Agents uses → `setuptools<70`.
 - New PyTorch needs `onnxscript` to save models → `torch==2.2.2`.
 
-**On Windows (friend, if he has Windows):** usually simpler:
+**On Windows (Ayham, if he has Windows):** usually simpler:
 ```bash
 conda create -n mlagents python=3.10.12 -y
 conda activate mlagents
@@ -155,9 +155,9 @@ The `.gitignore` is already set, so `Library/`, `Temp/`, `results/` etc. are NOT
 **Seif (once):**
 1. GitHub Desktop → **File → Add Local Repository** → choose `~/CollectAndDodge` → it says "not a git repository" → click **create a repository** → Create.
 2. Click **Publish repository** (untick "Keep this code private" if the teacher needs to see it, or keep it private and add the teacher).
-3. On github.com → your repo → **Settings → Collaborators → Add people** → add your friend.
+3. On github.com → your repo → **Settings → Collaborators → Add people** → add Ayham (`ay3nu`) (done ✅).
 
-**Friend:**
+**Ayham:**
 1. Accept the invite email.
 2. GitHub Desktop → **File → Clone repository** → choose the repo.
 3. Open it with Unity Hub (**Add → Add project from disk**).
@@ -172,14 +172,14 @@ The `.gitignore` is already set, so `Library/`, `Temp/`, `results/` etc. are NOT
 3. "Add editor tool that builds scenes with 9 parallel environments": `EnvironmentBuilder.cs` + scenes
 4. "Add trained model from run A": `Assets/RLProject/Models/A_baseline.onnx`
 
-**Friend**
+**Ayham**
 1. "Add baseline and big-network YAML configs": configs A + B
 2. "Add curiosity and curriculum YAML configs": configs C + D
 3. "Add trained model from run B": B's `.onnx`
 4. "Add TensorBoard screenshots and results": `Docs/` folder with screenshots + update this README's results
 5. (optional) small tuning, e.g. try a different `learning_rate` and add a config E
 
-Tip: it's fine to upload the project first in one commit and then make each person's changes as separate commits (for example the friend adds configs C/D, the models and the screenshots).
+Tip: it's fine to upload the project first in one commit and then make each person's changes as separate commits (for example Ayham adds configs C/D, the models and the screenshots).
 
 ---
 
