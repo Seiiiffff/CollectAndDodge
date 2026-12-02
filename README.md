@@ -3,7 +3,7 @@
 
 A blue cube agent lives in a 3D arena. It must **collect the yellow goal** and **dodge or jump over the red balls** that roll across the arena. It learns this by itself with **PPO** (reinforcement learning).
 
-> **Trained model:** download `A_baseline.onnx` from **[Releases → v1.0](https://github.com/Seiiiffff/CollectAndDodge/releases/tag/v1.0)** and put it in `Assets/RLProject/Models/` (GitHub's normal upload didn't work for this file, so it's in the release). Then in Unity: **RL Project → 4. Use Trained Model**, then **RL Project → 5. Open Test Scene and Play**.
+> **Trained models:** download `B_big_network.onnx` (the better one) from **[Releases → v1.1](https://github.com/Seiiiffff/CollectAndDodge/releases/tag/v1.1)** (and `A_baseline.onnx` from [v1.0](https://github.com/Seiiiffff/CollectAndDodge/releases/tag/v1.0) if you want it) and put it in `Assets/RLProject/Models/`. Then in Unity: **RL Project → 4. Use Trained Model**, then **RL Project → 5. Open Test Scene and Play**.
 
 ---
 
@@ -110,7 +110,15 @@ Every 20,000 steps it prints `Mean Reward`. It should go up. One run (1.5M steps
 - Start a run again from zero: `--force`.
 - Stop early: **Ctrl + C** in Terminal (the model is still saved).
 
-**Run A result (final, 1.5M steps):** reward went from **−1.2** (random) to **about +16.6** (average of the last 10 checks, best 20.8). Goals per episode: 0 → about 14. Episodes where a ball hits the agent: 100% → 83%. The trained model is `Assets/RLProject/Models/A_baseline.onnx` and is already on the agent (menu **RL Project → 5. Open Test Scene and Play** to watch it).
+**Results (1.5M steps each, average of the last 10 checks):**
+
+| | Start | Run A (2×128) | Run B (3×256) |
+|---|---|---|---|
+| Reward per episode | −1.2 | 16.6 | **19.4** |
+| Goals per episode | 0 | 13.8 | **16.0** |
+| Hit by a ball | 100% | 83% | **75%** |
+
+Run B (bigger network) is better, so its model `B_big_network.onnx` is the one used in the project.
 
 ---
 
@@ -249,7 +257,8 @@ An episode ends when the agent is hit or after **3000 steps** (`MaxStep`).
 - **What is gamma 0.99?** How much future rewards count. 0.99 = it plans ahead (dodging now to collect goals later).
 - **Why reward shaping?** With only +1 for the goal, the agent rarely finds it at the start. The small "closer = better" reward guides it.
 - **What does `normalize: true` do?** Scales observations so the network learns more stably.
-- **What did TensorBoard show?** Cumulative reward going up from about −1.2 to about +16.6 → it learned to collect goals (~14 per episode); dodging improved only partly (hit in 100% → 83% of episodes).
+- **What did TensorBoard show?** Cumulative reward going up from about −1.2 to +16.6 (A) and +19.4 (B) → it learned to collect goals (~14–16 per episode); dodging improved only partly (hit in 100% → 83% / 75% of episodes).
+- **Did the bigger network help?** Yes, run B beat run A on reward, goals and hits.
 
 ---
 
