@@ -1,0 +1,69 @@
+# Run D - baseline + curriculum (balls start slow and get faster when the agent gets good)
+behaviors:
+  CollectAndDodge:
+    trainer_type: ppo
+    time_horizon: 64            # how many steps are collected before adding to the buffer
+    max_steps: 1500000          # total training steps (1.5M)
+    hyperparameters:
+      learning_rate: 3.0e-4
+      learning_rate_schedule: linear
+      batch_size: 1024          # continuous PPO: 512 - 5120
+      buffer_size: 10240        # 10x batch_size
+      num_epoch: 3
+      beta: 0.005               # entropy (how much the agent explores)
+      epsilon: 0.2
+      lambd: 0.95
+    network_settings:
+      normalize: true
+      num_layers: 2
+      hidden_units: 128
+    reward_signals:
+      extrinsic:
+        gamma: 0.99             # how much the agent cares about future rewards
+        strength: 1.0
+    keep_checkpoints: 5
+    summary_freq: 20000
+    threaded: true
+torch_settings:
+  device: cpu
+environment_parameters:
+  ball_speed:
+    curriculum:
+      - name: Slow
+        completion_criteria:
+          measure: reward
+          behavior: CollectAndDodge
+          signal_smoothing: true
+          min_lesson_length: 100
+          threshold: 1.5
+        value: 2.0
+      - name: Medium
+        completion_criteria:
+          measure: reward
+          behavior: CollectAndDodge
+          signal_smoothing: true
+          min_lesson_length: 100
+          threshold: 2.5
+        value: 3.0
+      - name: Fast
+        value: 4.0
+  spawn_interval:
+    curriculum:
+      - name: Slow
+        completion_criteria:
+          measure: reward
+          behavior: CollectAndDodge
+          signal_smoothing: true
+          min_lesson_length: 100
+          threshold: 1.5
+        value: 3.0
+      - name: Medium
+        completion_criteria:
+          measure: reward
+          behavior: CollectAndDodge
+          signal_smoothing: true
+          min_lesson_length: 100
+          threshold: 2.5
+        value: 2.0
+      - name: Fast
+        value: 1.5
