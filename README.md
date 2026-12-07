@@ -1,6 +1,10 @@
 # Collect & Dodge: Unity ML-Agents project
 **Reinforcement Learning course project, University of Debrecen. Team: Seif + friend.**
 
+![Run A vs run B: reward, goals, hit rate, episode length](Docs/A_vs_B_overview.svg)
+
+Results and analysis: [RESULTS_A_vs_B.md](RESULTS_A_vs_B.md) | Compatibility notes: [COMPATIBILITY_NOTES.md](COMPATIBILITY_NOTES.md)
+
 A blue cube agent lives in a 3D arena. It must **collect the yellow goal** and **dodge or jump over the red balls** that roll across the arena. It learns this by itself with **PPO** (reinforcement learning).
 
 ---
