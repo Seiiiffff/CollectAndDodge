@@ -59,13 +59,7 @@ If the last line prints a long help text, it works. Red "dependency conflict" wa
 - New `setuptools` removed `pkg_resources`, which ML-Agents uses → `setuptools<70`.
 - New PyTorch needs `onnxscript` to save models → `torch==2.2.2`.
 
-**On Windows (friend, if he has Windows):** usually simpler:
-```bash
-conda create -n mlagents python=3.10.12 -y
-conda activate mlagents
-pip install mlagents==1.1.0 tensorboard
-pip install "setuptools<70" "torch==2.2.2"
-mlagents-learn --help
+
 ```
 
 **Every new Terminal window:** run `conda activate mlagents` first.
@@ -155,7 +149,7 @@ The `.gitignore` is already set, so `Library/`, `Temp/`, `results/` etc. are NOT
 2. Click **Publish repository** (untick "Keep this code private" if the teacher needs to see it, or keep it private and add the teacher).
 3. On github.com → your repo → **Settings → Collaborators → Add people** → add your friend.
 
-**Friend:**
+**Ayham:**
 1. Accept the invite email.
 2. GitHub Desktop → **File → Clone repository** → choose the repo.
 3. Open it with Unity Hub (**Add → Add project from disk**).
@@ -170,18 +164,17 @@ The `.gitignore` is already set, so `Library/`, `Temp/`, `results/` etc. are NOT
 3. "Add editor tool that builds scenes with 9 parallel environments": `EnvironmentBuilder.cs` + scenes
 4. "Add trained model from run A": `Assets/RLProject/Models/A_baseline.onnx`
 
-**Friend**
+**Ayham**
 1. "Add baseline and big-network YAML configs": configs A + B
 2. "Add curiosity and curriculum YAML configs": configs C + D
 3. "Add trained model from run B": B's `.onnx`
 4. "Add TensorBoard screenshots and results": `Docs/` folder with screenshots + update this README's results
 5. (optional) small tuning, e.g. try a different `learning_rate` and add a config E
 
-Tip: it's fine to upload the project first in one commit and then make each person's changes as separate commits (for example the friend adds configs C/D, the models and the screenshots).
 
 ---
 
-## 8. How it works (READ THIS, the teacher may ask either of you)
+## 8. How it works 
 
 ### The environment
 - 20 × 20 m arena with 4 walls (3D).
