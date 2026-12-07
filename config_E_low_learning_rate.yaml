@@ -1,0 +1,32 @@
+# Run E - run B (3 layers x 256) with a lower learning rate and more exploration
+# Idea: B was still improving at the end, so a slower, steadier update (lower learning rate)
+# plus more exploration (higher beta) might help the agent learn dodging.
+# Only two settings differ from config_B_big_network.yaml: learning_rate and beta.
+# STATUS: written, not trained yet.
+behaviors:
+  CollectAndDodge:
+    trainer_type: ppo
+    time_horizon: 64            # how many steps are collected before adding to the buffer
+    max_steps: 1500000          # total training steps (1.5M)
+    hyperparameters:
+      learning_rate: 1.0e-4     # B: 3.0e-4 (lower = slower but steadier updates)
+      learning_rate_schedule: linear
+      batch_size: 1024          # continuous PPO: 512 - 5120
+      buffer_size: 10240        # 10x batch_size
+      num_epoch: 3
+      beta: 0.01                # B: 0.005 (entropy = how much the agent explores)
+      epsilon: 0.2
+      lambd: 0.95
+    network_settings:
+      normalize: true
+      num_layers: 3
+      hidden_units: 256
+    reward_signals:
+      extrinsic:
+        gamma: 0.99             # how much the agent cares about future rewards
+        strength: 1.0
+    keep_checkpoints: 5
+    summary_freq: 20000
+    threaded: true
+torch_settings:
+  device: cpu
